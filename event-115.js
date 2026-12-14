@@ -1,6 +1,2 @@
-// 只放 115 學年度已確認資料。時間請使用含 +08:00 的 ISO 格式。
-window.CSPS_EVENT = {
-  start: null, end: null, schedule: [],
-  announcement: '115 學年度教室配置已更新。活動日期及攤位資訊另行公告。',
-  booths: [], stories: [], storyForm: null
-};
+// 僅填入確認後的公開攤位資料。範例 {"cls":"101","name":"攤名","type":"飲食","desc":"品項","loc":"位置","img":"","video":"","video2":""}
+window.CSPS_EVENT = { booths: [] };

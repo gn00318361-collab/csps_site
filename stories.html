@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>無限城故事牆</title>
+    <title>115學年度故事牆｜青溪國小</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
     <style>
         body { margin: 0; font-family: 'Noto Serif TC', serif; background: #fffdf5; color: #444; overflow-x: hidden; }
@@ -42,69 +42,28 @@
 
     <a href="index.html" class="nav-back">← 回首頁</a>
 
-    <!-- Intro Section -->
     <section class="s1">
-        <div class="float-item" style="top: 10%; right: 10%; font-size: 6rem;">🏰</div>
-        <div class="float-item" style="top: 60%; left: 5%;">✨</div>
-        
-        <h1>無限城<br>故事牆</h1>
-        <p>每一個攤位背後，都有一個溫暖的故事。<br>讓我們一起走進這些回憶...</p>
-        <div class="scroll-hint">往下捲動閱讀</div>
+        <div class="float-item" style="top:10%;right:10%;font-size:6rem;">🏰</div>
+        <h1>115學年度<br>故事牆</h1>
+        <p id="storyStatus">本學年度故事及投稿方式待公告。</p>
+        <a class="cta-btn" href="archive114/stories.html">看114學年度故事</a>
+        <a id="storyForm" class="cta-btn" hidden>投稿你的故事</a>
     </section>
-
-    <!-- Cleaner Story -->
-    <section class="s2">
-        <div class="float-item" style="top: 20%; left: 10%;">🧹</div>
-        <div class="float-item" style="bottom: 10%; right: 10%;">❤️</div>
-        
-        <div class="story-box">
-            <span class="quote-icon">❝</span>
-            <h2>記得 300 個名字</h2>
-            <p>曾經有一位小學清潔員，因為工作熟練，省下的時間都用來跟學生互動，甚至記得全校300多個孩子的名字。</p>
-            <p>這讓我們知道，服務不只是工作，更是建立「連結」。希望我們的園遊會，也能充滿這樣溫暖的連結。</p>
-            <span class="author">— 站長分享</span>
-        </div>
-    </section>
-
-    <!-- 510 Story -->
-    <section class="s3">
-        <div class="float-item" style="top: 15%; right: 5%;">🎾</div>
-        <div class="float-item" style="bottom: 20%; left: 10%;">🤣</div>
-        
-        <div class="story-box">
-            <span class="quote-icon">❝</span>
-            <h2>撿不完的球</h2>
-            <p>「為了讓遊戲不互相干擾，我們突發奇想在教室中間架了大布幕！本來還想做鬼屋，結果累到放棄...」</p>
-            <p>「當天最好笑的是乒乓球一直亂飛，同學一直在地上撿球，根本來不及招呼客人！雖然很累，但現在想起來還是覺得很好笑。」</p>
-            <span class="author">— 熱血導師的崩潰日常</span>
-        </div>
-    </section>
-
-    <!-- 309 Story -->
-    <section class="s4">
-        <div class="float-item" style="top: 10%; left: 15%;">🎤</div>
-        <div class="float-item" style="bottom: 15%; right: 5%;">🐟</div>
-        
-        <div class="story-box">
-            <span class="quote-icon">❝</span>
-            <h2>這裡不是漁港！</h2>
-            <p>「還記得去年二樓的盛況嗎？拿著麥克風不停放送，那架勢簡直像在漁港『賣海鮮』一樣熱情！」</p>
-            <p>「結果這招真的有效！排隊隊伍從來沒斷過。那種『熱鬧滾滾』的氣氛，就是園遊會最棒的回憶啊！」</p>
-            <span class="author">— 校園傳說見證者</span>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="s1">
-        <div class="float-item" style="top: 20%; right: 20%;">💌</div>
-        <h2>你也有一段故事嗎？</h2>
-        <p>不論是備料的辛酸、還是當天的感動，<br>我們都想聽聽你的聲音。</p>
-        <a href="https://forms.gle/X9WpZLDoxUyx4BT58" target="_blank" class="cta-btn">✍️ 投稿你的故事</a>
-        <br><br>
-        <a href="index.html" style="color: #d84315; text-decoration: none; border-bottom: 1px dashed;">回到園遊會首頁</a>
-    </section>
-
+    <div id="currentStories"></div>
+    <script src="event-115.js"></script>
     <script>
+        const stories=window.CSPS_EVENT.stories||[];
+        if(stories.length) document.getElementById('storyStatus').textContent='來看看各班的園遊會故事。';
+        for(const story of stories){
+            const section=document.createElement('section');section.className='s2';
+            const card=document.createElement('div');card.className='story-box';
+            for(const [tag,key] of [['h2','title'],['p','body'],['span','author']]){
+                const e=document.createElement(tag);e.textContent=story[key]||'';card.append(e);
+            }
+            section.append(card);document.getElementById('currentStories').append(section);
+        }
+        const form=window.CSPS_EVENT.storyForm;
+        if(form && /^https:\/\//i.test(form)){const a=document.getElementById('storyForm');a.href=form;a.hidden=false;}
         window.addEventListener('scroll', () => {
             const scrolled = window.pageYOffset;
             document.querySelectorAll('.float-item').forEach((el, index) => {
